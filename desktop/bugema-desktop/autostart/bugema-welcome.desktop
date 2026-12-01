@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Bugema Welcome
+Comment=Shows the Bugema Linux welcome message at login
+Exec=/usr/local/bin/bugema-welcome
+Terminal=false
+OnlyShowIn=XFCE;
