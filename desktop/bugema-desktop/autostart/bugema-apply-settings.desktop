@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Bugema Desktop Settings
+Comment=Applies the Bugema Linux theme and defaults at first login
+Exec=/usr/local/bin/bugema-apply-settings
+Terminal=false
+OnlyShowIn=XFCE;
