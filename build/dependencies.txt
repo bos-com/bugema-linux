@@ -1,0 +1,16 @@
+# Bugema Linux Build Automation - Required System Dependecies
+# Used by build/scripts/prepare-env.sh
+# Core utilities for downloading, parsing, and checksum verification
+ca-certificates
+curl
+jq
+coreutils
+
+# Shell script linting and validation tools shellcheck
+
+# Optional: Ucomment if extending the prototype to generate a bootable ISO
+# xorriso
+# squashfs-tools
+# grub-pc-bin
+# grub-efi-amd64-bin
+# live-build

@@ -1,0 +1,7 @@
+\# Build automatio artifacts and logsuild/staginguild/output/
+build/logs/
+
+# Build automation artifacts and logs
+build/staging/
+build/output/
+build/logs/
