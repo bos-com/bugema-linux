@@ -1,0 +1,46 @@
+Package: bugema-education
+Version: 0.1.0
+Architecture: all
+Maintainer: Bugema Open Source Community (BOSC) <bosc@bugema.ac.ug>
+Section: metapackages
+Priority: optional
+Installed-Size: 1024
+Depends: git (>= 1:2.43),
+         python3 (>= 3.12),
+         python3-pip (>= 24.0),
+         python3-venv (>= 3.12),
+         openjdk-21-jdk (>= 21),
+         libreoffice (>= 24.2),
+         firefox (>= 120.0),
+         curl (>= 8.0),
+         wget (>= 1.21),
+         vim (>= 9.0),
+         gedit (>= 46.0),
+         build-essential (>= 12.9),
+         net-tools (>= 2.10),
+         htop (>= 3.3),
+         tree (>= 2.1)
+Recommends: python3-numpy,
+            python3-pandas,
+            python3-matplotlib
+Suggests: code,
+          openjdk-21-doc,
+          libreoffice-help-en-us,
+          libreoffice-l10n-en
+Homepage: https://github.com/bos-com/bugema-linux
+Description: Bugema Linux educational software profile
+ The bugema-education package is a metapackage that installs a curated
+ set of open-source applications for university teaching, learning,
+ programming, productivity, and research at Bugema University, Uganda.
+ .
+ This profile installs:
+  - Git (version control)
+  - Python 3 with pip and venv (programming and data science)
+  - OpenJDK 21 (Java programming)
+  - LibreOffice (office productivity)
+  - Firefox (web browsing and research)
+  - Supporting tools: curl, wget, vim, gedit, build-essential,
+    net-tools, htop, tree
+ .
+ This package is part of the Bugema Linux project developed by the
+ Bugema Open Source Community (BOSC) at Bugema University.
