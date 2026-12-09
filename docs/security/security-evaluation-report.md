@@ -112,11 +112,21 @@ Six automated tests were executed using [workstation_qa_tests.sh](../../tests/wo
 
 ---
 
-## 6. Deliverables Index
+## 6. Deliverables Index & Evidence Screenshots
 
 - **Security Configuration & Audit Script:** [scripts/security/configure-and-audit-workstation.sh](../../scripts/security/configure-and-audit-workstation.sh)
+- **Screenshot Renderer:** [scripts/security/render_evidence_screenshots.py](../../scripts/security/render_evidence_screenshots.py)
 - **Functional QA Test Suite:** [tests/workstation_qa_tests.sh](../../tests/workstation_qa_tests.sh)
-- **Security Configuration Evidence:** [docs/security/evidence/](evidence/) (`01` through `07`)
 - **Workstation Security Checklist:** [docs/security/workstation-security-checklist.md](workstation-security-checklist.md)
 - **Test Plan & Test Results:** [docs/testing/workstation-qa-test-plan.md](../testing/workstation-qa-test-plan.md) & [docs/testing/evidence/qa-test-run.txt](../testing/evidence/qa-test-run.txt)
 - **Weaknesses & Recommendations:** Section 5 above
+
+| Evidence Area | Text Log | Terminal Screenshot |
+|---|---|---|
+| Workstation Identity & Baseline | [01-system-identity.txt](evidence/01-system-identity.txt) | ![System Identity](screenshots/01-system-identity.png) |
+| UFW Firewall Configuration | [02-ufw-firewall.txt](evidence/02-ufw-firewall.txt) | ![UFW Firewall](screenshots/02-ufw-firewall.png) |
+| User Accounts & Sudo Privileges | [03-users-and-privileges.txt](evidence/03-users-and-privileges.txt) | ![Users and Privileges](screenshots/03-users-and-privileges.png) |
+| Automatic Security Updates | [04-automatic-updates.txt](evidence/04-automatic-updates.txt) | ![Automatic Updates](screenshots/04-automatic-updates.png) |
+| AppArmor Status & Profiles | [05-apparmor-status.txt](evidence/05-apparmor-status.txt) | ![AppArmor Status](screenshots/05-apparmor-status.png) |
+| System Logs & Failed Units | [06-system-logs-audit.txt](evidence/06-system-logs-audit.txt) | ![System Logs Audit](screenshots/06-system-logs-audit.png) |
+| Network Sockets & OpenSSH | [07-network-ports-ssh.txt](evidence/07-network-ports-ssh.txt) | ![Network Ports and SSH](screenshots/07-network-ports-ssh.png) |

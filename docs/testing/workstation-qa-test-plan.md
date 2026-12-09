@@ -116,6 +116,10 @@ Validate the functional readiness, security control enforcement, package lifecyc
 | `FT-06` | System Logging & Audit Trail | **PASS** | [qa-test-run.txt](evidence/qa-test-run.txt#L40-L43) |
 | **Total** | **6 Functional Tests** | **5 PASS, 1 WARN, 0 FAIL** | Exit Code `0` |
 
+### Execution Screenshot
+
+![Workstation Functional QA Test Run](screenshots/01-qa-test-run.png)
+
 ---
 
 ## 5. Proposed QA & Testing Improvements
