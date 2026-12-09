@@ -1,0 +1,42 @@
+========================================================================
+SECTION: Workstation Identity & Architecture Baseline
+TIMESTAMP: 2026-12-09T20:36:18+03:00
+========================================================================
+
+--- [OS Release] ---
+$ cat /etc/os-release
+PRETTY_NAME="Kali GNU/Linux Rolling"
+NAME="Kali GNU/Linux"
+VERSION_ID="2026.3"
+VERSION="2026.3"
+VERSION_CODENAME=kali-rolling
+ID=kali
+ID_LIKE=debian
+HOME_URL="https://www.kali.org/"
+SUPPORT_URL="https://forums.kali.org/"
+BUG_REPORT_URL="https://bugs.kali.org/"
+ANSI_COLOR="1;31"
+
+--- [Kernel & Architecture] ---
+$ uname -a
+Linux LAB3-4-6 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+
+--- [Hostnamectl] ---
+$ hostnamectl
+ Static hostname: LAB3-4-6
+       Icon name: computer-container
+         Chassis: container 📦
+      Machine ID: 6da0a50d55634aad86608a90087ef75e
+         Boot ID: 58b2359a35ec416783c1c856b52d1953
+  Virtualization: wsl
+Operating System: Kali GNU/Linux Rolling
+          Kernel: Linux 6.18.58.1-microsoft-standard-WSL2
+    Architecture: x86-64
+
+--- [Kernel Command Line] ---
+$ cat /proc/cmdline
+initrd=\initrd.img WSL_ROOT_INIT=1 panic=-1 nr_cpus=12 hv_utils.timesync_implicit=1 printk.devkmsg=on page_reporting.page_reporting_order=5 hv_storvsc.storvsc_max_hw_queues=4 console=hvc0 debug pty.legacy_count=0 WSL_ENABLE_CRASH_DUMP=1
+
+--- [Virtualization Detect] ---
+$ systemd-detect-virt
+wsl

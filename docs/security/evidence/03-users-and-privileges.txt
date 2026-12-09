@@ -1,0 +1,92 @@
+========================================================================
+SECTION: User Accounts, Groups, and Sudo Privileges
+TIMESTAMP: 2026-12-09T20:36:25+03:00
+========================================================================
+
+--- [UID 0 and Interactive Accounts] ---
+$ bash -c awk -F: '$3==0 || $3>=1000 || $7 !~ /(nologin|false|sync)/ {print $1":"$3":"$4":"$6":"$7}' /etc/passwd
+root:0:0:/root:/bin/bash
+nobody:65534:65534:/nonexistent:/usr/sbin/nologin
+kali:1000:1000:/home/kali:/bin/bash
+
+--- [Password Lock/Status Summary (passwd -Sa)] ---
+$ passwd -Sa
+root L 2026-07-02 0 99999 7 -1
+daemon L 2026-07-02 0 99999 7 -1
+bin L 2026-07-02 0 99999 7 -1
+sys L 2026-07-02 0 99999 7 -1
+sync L 2026-07-02 0 99999 7 -1
+games L 2026-07-02 0 99999 7 -1
+man L 2026-07-02 0 99999 7 -1
+lp L 2026-07-02 0 99999 7 -1
+mail L 2026-07-02 0 99999 7 -1
+news L 2026-07-02 0 99999 7 -1
+uucp L 2026-07-02 0 99999 7 -1
+proxy L 2026-07-02 0 99999 7 -1
+www-data L 2026-07-02 0 99999 7 -1
+backup L 2026-07-02 0 99999 7 -1
+list L 2026-07-02 0 99999 7 -1
+irc L 2026-07-02 0 99999 7 -1
+_apt L 2026-07-02 0 99999 7 -1
+nobody L 2026-07-02 0 99999 7 -1
+systemd-network L 2026-07-02 -1 -1 -1 -1
+_dhcpcd L 2026-07-02 -1 -1 -1 -1
+messagebus L 2026-07-02 -1 -1 -1 -1
+tcpdump L 2026-07-02 -1 -1 -1 -1
+_rpc L 2026-07-02 -1 -1 -1 -1
+statd L 2026-07-02 -1 -1 -1 -1
+sshd L 2026-07-02 -1 -1 -1 -1
+kali P 2026-12-07 0 99999 7 -1
+tss L 2026-12-07 -1 -1 -1 -1
+
+--- [Privileged Groups] ---
+$ getent group root sudo adm wheel shadow docker
+root:x:0:
+sudo:x:27:kali
+adm:x:4:kali
+shadow:x:42:
+[exit code: 2]
+
+--- [Sudoers Policy (non-comment lines)] ---
+$ bash -c grep -vE '^(#|\s*$)' /etc/sudoers
+Defaults!/usr/sbin/visudo env_keep += "SUDO_EDITOR EDITOR VISUAL"
+Defaults secure_path="/usr/sbin:/usr/bin:/sbin:/bin"
+root ALL=(ALL:ALL) ALL
+Defaults:%wheel !targetpw
+%sudo ALL=(ALL:ALL) ALL
+@includedir /etc/sudoers.d
+
+--- [Sudoers Drop-in Directory] ---
+$ ls -la /etc/sudoers.d
+total 8
+drwxr-xr-x  2 root root 4096 Jun  8  2026 .
+drwxr-xr-x 83 root root 4096 Dec  9 20:36 ..
+
+--- [Critical Auth File Permissions] ---
+$ ls -l /etc/passwd /etc/group /etc/shadow /etc/gshadow /etc/sudoers
+-rw-r--r-- 1 root root    709 Dec  7 10:48 /etc/group
+-rw-r----- 1 root shadow  601 Dec  7 10:48 /etc/gshadow
+-rw-r--r-- 1 root root   1352 Dec  7 10:48 /etc/passwd
+-rw-r----- 1 root shadow  756 Dec  7 10:48 /etc/shadow
+-r--r----- 1 root root   6617 Jun  8  2026 /etc/sudoers
+
+--- [Login.defs Password Policy] ---
+$ bash -c grep -E '^(PASS_MAX_DAYS|PASS_MIN_DAYS|PASS_WARN_AGE|UMASK|ENCRYPT_METHOD)' /etc/login.defs
+PASS_MAX_DAYS	99999
+PASS_MIN_DAYS	0
+PASS_WARN_AGE	7
+ENCRYPT_METHOD YESCRYPT
+
+--- [Recent Logins] ---
+$ bash -c if command -v last >/dev/null 2>&1; then last -n 10; elif command -v wtmpdb >/dev/null 2>&1; then wtmpdb last -n 10; else journalctl _COMM=login -n 10 --no-pager; fi
+Dec 09 20:32:24 LAB3-4-6 login[210]: pam_unix(login:session): session opened for user root(uid=0) by root(uid=0)
+Dec 09 20:32:24 LAB3-4-6 login[210]: ROOT LOGIN ON pts/1
+Dec 09 20:32:42 LAB3-4-6 login[210]: pam_unix(login:session): session closed for user root
+Dec 09 20:33:37 LAB3-4-6 login[213]: pam_env(login:session): Unable to open env file: /etc/default/locale
+Dec 09 20:33:37 LAB3-4-6 login[213]: pam_unix(login:session): session opened for user root(uid=0) by root(uid=0)
+Dec 09 20:33:38 LAB3-4-6 login[213]: ROOT LOGIN ON pts/1
+Dec 09 20:34:17 LAB3-4-6 login[213]: pam_unix(login:session): session closed for user root
+-- Boot 58b2359a35ec416783c1c856b52d1953 --
+Dec 09 20:36:17 LAB3-4-6 login[293]: pam_env(login:session): Unable to open env file: /etc/default/locale
+Dec 09 20:36:17 LAB3-4-6 login[293]: pam_unix(login:session): session opened for user root(uid=0) by root(uid=0)
+Dec 09 20:36:18 LAB3-4-6 login[293]: ROOT LOGIN ON pts/1

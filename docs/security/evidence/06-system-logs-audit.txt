@@ -1,0 +1,135 @@
+========================================================================
+SECTION: System Logs, Failed Units, and Auth Events
+TIMESTAMP: 2026-12-09T20:36:29+03:00
+========================================================================
+
+--- [Failed Systemd Units] ---
+$ systemctl --failed --no-pager
+  UNIT             LOAD   ACTIVE SUB    DESCRIPTION
+● tpm-udev.path    loaded failed failed Handle dynamically added tpm devices
+● tpm-udev.service loaded failed failed Handle dynamically added tpm devices
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+2 loaded units listed.
+
+--- [Journal Errors (Priority <= 3)] ---
+$ journalctl -p 3 -n 40 --no-pager
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 09 20:33:37 LAB3-4-6 unknown: WSL (159) ERROR: CheckConnection: getaddrinfo() failed: -3
+Dec 09 20:33:37 LAB3-4-6 unknown: WSL (159) ERROR: CheckConnection: getaddrinfo() failed: -3
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 09 20:33:37 LAB3-4-6 login[213]: pam_env(login:session): Unable to open env file: /etc/default/locale
+Dec 09 20:33:37 LAB3-4-6 (systemd)[223]: PAM (systemd-user) /usr/lib/pam.d is not supported on this system; see /usr/share/doc/libpam0g/Debian-PAM-MiniPolicy.gz
+Dec 09 20:33:38 LAB3-4-6 systemd[1]: Failed to start tpm-udev.service - Handle dynamically added tpm devices.
+Dec 09 20:33:58 LAB3-4-6 su[1740]: pam_env(su:session): Unable to open env file: /etc/default/locale
+Dec 09 20:33:58 LAB3-4-6 su[1747]: pam_env(su:session): Unable to open env file: /etc/default/locale
+Dec 09 20:34:17 LAB3-4-6 systemd[1]: Failed unmounting init.mount - /init.
+-- Boot 58b2359a35ec416783c1c856b52d1953 --
+Dec 09 20:36:14 LAB3-4-6 kernel: PCI: Fatal: No config space access function found
+Dec 09 20:36:14 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 09 20:36:14 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:36:14 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:36:14 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:36:14 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 09 20:36:16 LAB3-4-6 systemd[1]: Failed to start tpm-udev.service - Handle dynamically added tpm devices.
+Dec 09 20:36:17 LAB3-4-6 login[293]: pam_env(login:session): Unable to open env file: /etc/default/locale
+Dec 09 20:36:17 LAB3-4-6 (systemd)[304]: PAM (systemd-user) /usr/lib/pam.d is not supported on this system; see /usr/share/doc/libpam0g/Debian-PAM-MiniPolicy.gz
+
+--- [Journal Warnings (Priority == 4)] ---
+$ journalctl -p 4 -n 30 --no-pager
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:33:37 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 09 20:33:37 LAB3-4-6 login[213]: pam_env(login:session): Unable to open env file: /etc/default/locale
+Dec 09 20:33:37 LAB3-4-6 (systemd)[223]: PAM (systemd-user) /usr/lib/pam.d is not supported on this system; see /usr/share/doc/libpam0g/Debian-PAM-MiniPolicy.gz
+Dec 09 20:33:38 LAB3-4-6 systemd[1]: tpm-udev.service: Start request repeated too quickly.
+Dec 09 20:33:38 LAB3-4-6 systemd[1]: tpm-udev.service: Failed with result 'start-limit-hit'.
+Dec 09 20:33:38 LAB3-4-6 systemd[1]: Failed to start tpm-udev.service - Handle dynamically added tpm devices.
+Dec 09 20:33:38 LAB3-4-6 systemd[1]: tpm-udev.path: Failed with result 'unit-start-limit-hit'.
+Dec 09 20:33:42 LAB3-4-6 kernel: TCP: eth0: Driver has suspect GRO implementation, TCP performance may be compromised.
+Dec 09 20:33:58 LAB3-4-6 su[1740]: pam_env(su:session): Unable to open env file: /etc/default/locale
+Dec 09 20:33:58 LAB3-4-6 su[1747]: pam_env(su:session): Unable to open env file: /etc/default/locale
+Dec 09 20:34:17 LAB3-4-6 systemd[1]: Failed unmounting init.mount - /init.
+-- Boot 58b2359a35ec416783c1c856b52d1953 --
+Dec 09 20:36:14 LAB3-4-6 kernel: PCI: Fatal: No config space access function found
+Dec 09 20:36:14 LAB3-4-6 kernel: PCI: System does not support PCI
+Dec 09 20:36:14 LAB3-4-6 kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 09 20:36:14 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 09 20:36:14 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:36:14 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:36:14 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 09 20:36:14 LAB3-4-6 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 09 20:36:15 LAB3-4-6 kernel: vmentry_ctrl unsupported with eVMCS: 0x100000
+Dec 09 20:36:15 LAB3-4-6 kernel: vmexit_ctrl unsupported with eVMCS: 0x10000000
+Dec 09 20:36:16 LAB3-4-6 systemd[1]: tpm-udev.service: Start request repeated too quickly.
+Dec 09 20:36:16 LAB3-4-6 systemd[1]: tpm-udev.service: Failed with result 'start-limit-hit'.
+Dec 09 20:36:16 LAB3-4-6 systemd[1]: Failed to start tpm-udev.service - Handle dynamically added tpm devices.
+Dec 09 20:36:16 LAB3-4-6 systemd[1]: tpm-udev.path: Failed with result 'unit-start-limit-hit'.
+Dec 09 20:36:17 LAB3-4-6 login[293]: pam_env(login:session): Unable to open env file: /etc/default/locale
+Dec 09 20:36:17 LAB3-4-6 (systemd)[304]: PAM (systemd-user) /usr/lib/pam.d is not supported on this system; see /usr/share/doc/libpam0g/Debian-PAM-MiniPolicy.gz
+
+--- [Sudo Events] ---
+$ journalctl _COMM=sudo -n 20 --no-pager
+Dec 07 12:29:41 LAB3-4-6 sudo[4794]: pam_env(sudo:session): Unable to open env file: /etc/default/locale
+Dec 07 12:29:41 LAB3-4-6 sudo[4794]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 07 12:29:44 LAB3-4-6 sudo[4794]: pam_unix(sudo:session): session closed for user root
+Dec 07 12:37:39 LAB3-4-6 sudo[4841]:     kali : TTY=pts/0 ; PWD=/mnt/c/Windows/System32 ; USER=root ; COMMAND=/usr/bin/apt install telnet -y
+Dec 07 12:37:39 LAB3-4-6 sudo[4841]: pam_env(sudo:session): Unable to open env file: /etc/default/locale
+Dec 07 12:37:39 LAB3-4-6 sudo[4841]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 07 12:37:42 LAB3-4-6 sudo[4841]: pam_unix(sudo:session): session closed for user root
+-- Boot 843ee9f34a4e4f0d9a3f8b2528d16edf --
+Dec 07 16:40:44 LAB3-4-6 sudo[293]: pam_unix(sudo:auth): authentication failure; logname= uid=1000 euid=0 tty=/dev/pts/0 ruser=kali rhost=  user=kali
+Dec 07 16:40:52 LAB3-4-6 sudo[293]:     kali : TTY=pts/0 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/apt install seclists -y
+Dec 07 16:40:52 LAB3-4-6 sudo[293]: pam_env(sudo:session): Unable to open env file: /etc/default/locale
+Dec 07 16:40:52 LAB3-4-6 sudo[293]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 07 16:45:39 LAB3-4-6 sudo[293]: pam_unix(sudo:session): session closed for user root
+Dec 07 16:52:14 LAB3-4-6 sudo[421]:     kali : TTY=pts/2 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/apt install gobuster -y
+Dec 07 16:52:14 LAB3-4-6 sudo[421]: pam_env(sudo:session): Unable to open env file: /etc/default/locale
+Dec 07 16:52:14 LAB3-4-6 sudo[421]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 07 16:52:19 LAB3-4-6 sudo[421]: pam_unix(sudo:session): session closed for user root
+Dec 07 16:53:09 LAB3-4-6 sudo[474]:     kali : TTY=pts/2 ; PWD=/home/kali ; USER=root ; COMMAND=/usr/bin/apt install hydra -y
+Dec 07 16:53:09 LAB3-4-6 sudo[474]: pam_env(sudo:session): Unable to open env file: /etc/default/locale
+Dec 07 16:53:09 LAB3-4-6 sudo[474]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 07 16:56:42 LAB3-4-6 sudo[474]: pam_unix(sudo:session): session closed for user root
+
+--- [SSH Daemon Events] ---
+$ journalctl -u ssh -u sshd -n 20 --no-pager
+-- No entries --
+
+--- [UFW Events] ---
+$ journalctl -u ufw -n 20 --no-pager
+Dec 09 20:36:16 LAB3-4-6 systemd[1]: Finished ufw.service - Uncomplicated firewall.
+
+--- [Authentication Failures] ---
+$ bash -c if command -v lastb >/dev/null 2>&1; then lastb -n 20; else journalctl -g 'authentication failure|Failed password|Invalid user' -n 20 --no-pager; fi
+-- Boot 67750a1ad611499bacfd05835560f414 --
+-- Boot aea20a3df0724f87a9c875bda3125b06 --
+-- Boot 843ee9f34a4e4f0d9a3f8b2528d16edf --
+Dec 07 16:40:44 LAB3-4-6 sudo[293]: pam_unix(sudo:auth): authentication failure; logname= uid=1000 euid=0 tty=/dev/pts/0 ruser=kali rhost=  user=kali
+-- Boot 596281607e3049719da005e091d1e2d3 --
+Dec 07 12:25:24 LAB3-4-6 sudo[4680]: pam_unix(sudo:auth): authentication failure; logname= uid=1000 euid=0 tty=/dev/pts/0 ruser=kali rhost=  user=kali

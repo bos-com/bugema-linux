@@ -1,0 +1,141 @@
+========================================================================
+SECTION: AppArmor Kernel and Profile Inspection
+TIMESTAMP: 2026-12-09T20:36:29+03:00
+========================================================================
+
+--- [AppArmor Kernel Parameter] ---
+$ cat /sys/module/apparmor/parameters/enabled
+N
+
+--- [SecurityFS Mount & Contents] ---
+$ ls -la /sys/kernel/security
+total 0
+dr-xr-xr-x  2 root root 0 Dec  9 20:36 .
+drwxr-xr-x 17 root root 0 Dec  9 20:36 ..
+
+--- [AppArmor Status (aa-status)] ---
+$ aa-status
+apparmor filesystem is not mounted.
+apparmor module is loaded.
+[exit code: 3]
+
+--- [AppArmor Service Status] ---
+$ systemctl status apparmor --no-pager
+○ apparmor.service - Load AppArmor profiles
+     Loaded: loaded (/usr/lib/systemd/system/apparmor.service; disabled; preset: disabled)
+     Active: inactive (dead)
+       Docs: man:apparmor(7)
+             https://gitlab.com/apparmor/apparmor/wikis/home/
+[exit code: 3]
+
+--- [AppArmor Profile Directory (/etc/apparmor.d)] ---
+$ ls -la /etc/apparmor.d
+total 432
+drwxr-xr-x  8 root root 4096 Dec  9 20:33 .
+drwxr-xr-x 83 root root 4096 Dec  9 20:36 ..
+-rw-r--r--  1 root root  354 Sep  1 12:33 1password
+drwxr-xr-x  2 root root 4096 Dec  9 20:33 abi
+drwxr-xr-x  4 root root 4096 Dec  9 20:33 abstractions
+-rw-r--r--  1 root root  374 Sep  1 12:33 balena-etcher
+-rw-r--r--  1 root root  375 Sep  1 12:33 brave
+-rw-r--r--  1 root root  342 Sep  1 12:33 buildah
+-rw-r--r--  1 root root  342 Sep  1 12:33 busybox
+-rw-r--r--  1 root root  330 Sep  1 12:33 cam
+-rw-r--r--  1 root root  351 Sep  1 12:33 ch-checkns
+-rw-r--r--  1 root root  349 Sep  1 12:33 chrome
+-rw-r--r--  1 root root  408 Sep  1 12:33 chromium
+-rw-r--r--  1 root root  339 Sep  1 12:33 ch-run
+-rw-r--r--  1 root root  349 Sep  1 12:33 code
+-rw-r--r--  1 root root  333 Sep  1 12:33 crun
+-rw-r--r--  1 root root  342 Sep  1 12:33 devhelp
+drwxr-xr-x  2 root root 4096 Sep  1 12:33 disable
+-rw-r--r--  1 root root  352 Sep  1 12:33 Discord
+-rw-r--r--  1 root root  368 Sep  1 12:33 element-desktop
+-rw-r--r--  1 root root  356 Sep  1 12:33 epiphany
+-rw-r--r--  1 root root  348 Sep  1 12:33 evolution
+-rw-r--r--  1 root root  410 Sep  1 12:33 firefox
+-rw-r--r--  1 root root  342 Sep  1 12:33 flatpak
+-rw-r--r--  1 root root  342 Sep  1 12:33 foliate
+drwxr-xr-x  2 root root 4096 Sep  1 12:33 force-complain
+-rw-r--r--  1 root root  336 Sep  1 12:33 geary
+-rw-r--r--  1 root root  378 Sep  1 12:33 github-desktop
+-rw-r--r--  1 root root 3869 Sep  1 12:33 glycin.bwrap
+-rw-r--r--  1 root root  882 Sep  1 12:33 glycin.loaders
+-rw-r--r--  1 root root  353 Sep  1 12:33 goldendict
+-rw-r--r--  1 root root  351 Sep  1 12:33 ipa_verify
+-rw-r--r--  1 root root  353 Sep  1 12:33 kchmviewer
+-rw-r--r--  1 root root  346 Sep  1 12:33 keybase
+-rw-r--r--  1 root root  360 Sep  1 12:33 lc-compliance
+-rw-r--r--  1 root root  354 Sep  1 12:33 libcamerify
+-rw-r--r--  1 root root  383 Sep  1 12:33 linux-sandbox
+drwxr-xr-x  2 root root 4096 Dec  9 20:33 local
+-rw-r--r--  1 root root  336 Sep  1 12:33 loupe
+-rw-r--r--  1 root root 1385 Sep  1 12:33 lsb_release
+-rw-r--r--  1 root root  351 Sep  1 12:33 lxc-attach
+-rw-r--r--  1 root root  351 Sep  1 12:33 lxc-create
+-rw-r--r--  1 root root  354 Sep  1 12:33 lxc-destroy
+-rw-r--r--  1 root root  354 Sep  1 12:33 lxc-execute
+-rw-r--r--  1 root root  345 Sep  1 12:33 lxc-stop
+-rw-r--r--  1 root root  354 Sep  1 12:33 lxc-unshare
+-rw-r--r--  1 root root  363 Sep  1 12:33 lxc-usernsexec
+-rw-r--r--  1 root root  351 Sep  1 12:33 mmdebstrap
+-rw-r--r--  1 root root  386 Sep  1 12:33 MongoDB_Compass
+-rw-r--r--  1 root root  352 Sep  1 12:33 msedge
+-rw-r--r--  1 root root  346 Sep  1 12:33 nautilus
+-rw-r--r--  1 root root  402 Sep  1 12:33 notepadqq
+-rw-r--r--  1 root root 1213 Sep  1 12:33 nvidia_modprobe
+-rw-r--r--  1 root root  350 Sep  1 12:33 obsidian
+-rw-r--r--  1 root root  333 Sep  1 12:33 opam
+-rw-r--r--  1 root root  355 Sep  1 12:33 opera
+-rw-r--r--  1 root root  347 Sep  1 12:33 pageedit
+-rw-r--r--  1 root root 1164 Sep  1 12:33 plasmashell
+-rw-r--r--  1 root root  350 Sep  1 12:33 polypane
+-rw-r--r--  1 root root  365 Sep  1 12:33 privacybrowser
+-rw-r--r--  1 root root  333 Sep  1 12:33 qcam
+-rw-r--r--  1 root root  348 Sep  1 12:33 qmapshack
+-rw-r--r--  1 root root  421 Sep  1 12:33 QtWebEngineProcess
+-rw-r--r--  1 root root  354 Sep  1 12:33 qutebrowser
+-rw-r--r--  1 root root  354 Sep  1 12:33 rootlesskit
+-rw-r--r--  1 root root  330 Sep  1 12:33 rpm
+-rw-r--r--  1 root root  347 Sep  1 12:33 rssguard
+-rw-r--r--  1 root root  340 Sep  1 12:33 runc
+-rw-r--r--  1 root root  436 Sep  1 12:33 sbuild
+-rw-r--r--  1 root root  454 Sep  1 12:33 sbuild-abort
+-rw-r--r--  1 root root  461 Sep  1 12:33 sbuild-adduser
+-rw-r--r--  1 root root  448 Sep  1 12:33 sbuild-apt
+-rw-r--r--  1 root root  478 Sep  1 12:33 sbuild-checkpackages
+-rw-r--r--  1 root root  454 Sep  1 12:33 sbuild-clean
+-rw-r--r--  1 root root  475 Sep  1 12:33 sbuild-createchroot
+-rw-r--r--  1 root root  479 Sep  1 12:33 sbuild-destroychroot
+-rw-r--r--  1 root root  472 Sep  1 12:33 sbuild-distupgrade
+-rw-r--r--  1 root root  451 Sep  1 12:33 sbuild-hold
+-rw-r--r--  1 root root  454 Sep  1 12:33 sbuild-shell
+-rw-r--r--  1 root root  457 Sep  1 12:33 sbuild-unhold
+-rw-r--r--  1 root root  457 Sep  1 12:33 sbuild-update
+-rw-r--r--  1 root root  460 Sep  1 12:33 sbuild-upgrade
+-rw-r--r--  1 root root  355 Sep  1 12:33 scide
+-rw-r--r--  1 root root  366 Sep  1 12:33 signal-desktop
+-rw-r--r--  1 root root  342 Sep  1 12:33 slack
+-rw-r--r--  1 root root  517 Sep  1 12:33 slirp4netns
+-rw-r--r--  1 root root  363 Sep  1 12:33 steam
+-rw-r--r--  1 root root  348 Sep  1 12:33 stress-ng
+-rw-r--r--  1 root root  354 Sep  1 12:33 surfshark
+-rw-r--r--  1 root root  377 Sep  1 12:33 systemd-coredump
+-rw-r--r--  1 root root  339 Sep  1 12:33 toybox
+-rw-r--r--  1 root root 3229 Sep  1 12:33 transmission
+-rw-r--r--  1 root root  342 Sep  1 12:33 trinity
+drwxr-xr-x  5 root root 4096 Dec  9 20:33 tunables
+-rw-r--r--  1 root root  330 Sep  1 12:33 tup
+-rw-r--r--  1 root root  400 Sep  1 12:33 tuxedo-control-center
+-rw-r--r--  1 root root 1542 Sep  1 12:33 unix-chkpwd
+-rw-r--r--  1 root root  719 Sep  1 12:33 unprivileged_userns
+-rw-r--r--  1 root root  360 Sep  1 12:33 userbindmount
+-rw-r--r--  1 root root 1687 Jun 27  2025 usr.bin.tcpdump
+-rw-r--r--  1 root root  351 Sep  1 12:33 uwsgi-core
+-rw-r--r--  1 root root  336 Sep  1 12:33 vdens
+-rw-r--r--  1 root root  352 Sep  1 12:33 virtiofsd
+-rw-r--r--  1 root root  358 Sep  1 12:33 vivaldi-bin
+-rw-r--r--  1 root root  336 Sep  1 12:33 vpnns
+-rw-r--r--  1 root root  333 Sep  1 12:33 wike
+-rw-r--r--  1 root root  346 Sep  1 12:33 wpcom
+-rw-r--r--  1 root root 3947 Sep  1 12:33 Xorg

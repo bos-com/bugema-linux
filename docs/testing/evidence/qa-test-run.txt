@@ -1,0 +1,47 @@
+========================================================================
+Bugema Linux Workstation Functional & Security QA Test Run
+Timestamp : 2026-12-09T20:36:30+03:00
+Host      : LAB3-4-6
+OS        : Kali GNU/Linux Rolling
+Kernel    : 6.18.58.1-microsoft-standard-WSL2
+========================================================================
+
+--- [FT-01] Networking & Firewall Verification ---
+Default gateway: 172.21.64.1
+DNS resolution : 1
+UFW status     : Status: active
+[PASS] FT-01: Active network interface, default route (172.21.64.1), DNS resolution, and active UFW firewall verified.
+
+--- [FT-02] Package Management & Integrity (APT/dpkg) ---
+apt-get check  : 1 (1=ok)
+dpkg/apt cycle : 1 (1=ok, package=hello, preinstalled=0)
+[PASS] FT-02: APT dependency tree clean and hello install/verify/cleanup lifecycle succeeded.
+
+--- [FT-03] Permissions & Privilege Isolation ---
+/etc/shadow perms : 640:root:shadow
+/etc/sudoers perms: 440:root:root
+nobody read shadow: 0 (expected 0)
+nobody read 0640  : 0 (expected 0)
+setgid dir mode   : 2770 (expected 2770)
+[PASS] FT-03: Auth file permissions, setgid directory mode (2770), and unprivileged read isolation verified.
+
+--- [FT-04] Automatic Security Updates ---
+Config exists  : yes
+Upgrade timer  : 1 (1=enabled)
+Dry-run status : 1 (1=exit 0)
+[PASS] FT-04: unattended-upgrades configured, apt-daily-upgrade.timer enabled, and dry-run exited 0.
+
+--- [FT-05] System Operation, Resources & AppArmor MAC ---
+Root disk usage: 1%
+Failed units   : 2
+AppArmor kernel: N
+[WARN] FT-05: Disk usage healthy (1%), but 2 failed systemd unit(s) and AppArmor kernel enabled=N.
+
+--- [FT-06] System Logging & Audit Trail ---
+journald active: 1
+journal verify : 1
+[PASS] FT-06: systemd-journald active and journal integrity verification passed.
+
+========================================================================
+SUMMARY: PASS=5 WARN=1 FAIL=0
+========================================================================

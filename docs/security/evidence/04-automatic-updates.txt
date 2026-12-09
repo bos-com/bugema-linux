@@ -1,0 +1,103 @@
+========================================================================
+SECTION: Automatic Security Updates (unattended-upgrades)
+TIMESTAMP: 2026-12-09T20:36:26+03:00
+========================================================================
+
+--- [20auto-upgrades] ---
+$ cat /etc/apt/apt.conf.d/20auto-upgrades
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Download-Upgradeable-Packages "1";
+APT::Periodic::AutocleanInterval "7";
+APT::Periodic::Unattended-Upgrade "1";
+
+--- [51bugema-security-updates] ---
+$ cat /etc/apt/apt.conf.d/51bugema-security-updates
+// Bugema Linux Workstation Automatic Security Update Overrides
+// Supports Ubuntu LTS security pocket and Debian/Kali security/rolling origins.
+Unattended-Upgrade::Origins-Pattern {
+        "origin=Ubuntu,archive=${distro_codename}-security,label=Ubuntu";
+        "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+        "origin=Kali,archive=kali-last-snapshot";
+        "origin=Kali,archive=kali-rolling";
+};
+Unattended-Upgrade::Package-Blacklist {
+};
+Unattended-Upgrade::AutoFixInterruptedDpkg "true";
+Unattended-Upgrade::MinimalSteps "true";
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::Automatic-Reboot "false";
+
+--- [APT Sources] ---
+$ bash -c cat /etc/apt/sources.list /etc/apt/sources.list.d/* 2>&1 || true
+# See: https://www.kali.org/docs/general-use/kali-apt-sources/
+Types: deb
+URIs: http://http.kali.org/kali/
+Suites: kali-last-snapshot
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/kali-archive-keyring.gpg
+
+--- [APT Timers] ---
+$ systemctl list-timers apt-daily.timer apt-daily-upgrade.timer --no-pager
+NEXT                            LEFT LAST                        PASSED UNIT                    ACTIVATES
+Thu 2026-12-10 02:12:26 EAT 5h 36min Mon 2026-12-07 10:20:23 EAT      - apt-daily.timer         apt-daily.service
+Thu 2026-12-10 06:28:17 EAT       9h Wed 2026-12-09 11:39:41 EAT      - apt-daily-upgrade.timer apt-daily-upgrade.service
+
+2 timers listed.
+Pass --all to see loaded but inactive timers, too.
+
+--- [Unattended Upgrades Service] ---
+$ systemctl status unattended-upgrades --no-pager
+● unattended-upgrades.service - Unattended Upgrades Shutdown
+     Loaded: loaded (/usr/lib/systemd/system/unattended-upgrades.service; enabled; preset: disabled)
+     Active: active (running) since Wed 2026-12-09 20:36:16 EAT; 9s ago
+ Invocation: bd6f3bf06a1b4515a5b4ee2f7c5620bc
+       Docs: man:unattended-upgrade(8)
+   Main PID: 284 (unattended-upgr)
+      Tasks: 2 (limit: 4503)
+     Memory: 39M (peak: 39.2M)
+        CPU: 354ms
+     CGroup: /system.slice/unattended-upgrades.service
+             └─284 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+
+Dec 09 20:36:16 LAB3-4-6 systemd[1]: Started unattended-upgrades.service - Unattended Upgrades Shutdown.
+Dec 09 20:36:18 LAB3-4-6 unattended-upgrade-shutdown[284]: /usr/share/unattended-upgrades/unattended-upgrade-shutdown:250: PyGIDeprecationWarning: GLib.unix_signal_add is deprecated; use GLibUnix.signal_add instead
+Dec 09 20:36:18 LAB3-4-6 unattended-upgrade-shutdown[284]:   GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, sig,
+
+--- [Unattended Upgrades Dry-Run] ---
+$ unattended-upgrades --dry-run --debug
+loading plugins from ['/etc/unattended-upgrades/plugins/', '/usr/share/unattended-upgrades/plugins']
+Checking if system is running on battery is skipped. Please install powermgmt-base package to check power status and skip installing updates when the system is running on battery.
+Checking if connection is metered is skipped because NetworkManager could not be queried: g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.NetworkManager" does not exist (3)
+Starting unattended upgrades script
+Allowed origins are: origin=Debian,codename=kali-rolling,label=Debian, origin=Debian,codename=kali-rolling,label=Debian-Security, origin=Debian,codename=kali-rolling-security,label=Debian-Security, origin=Ubuntu,archive=kali-rolling-security,label=Ubuntu, origin=Debian,codename=kali-rolling-security,label=Debian-Security, origin=Kali,archive=kali-last-snapshot, origin=Kali,archive=kali-rolling
+Initial blacklist: 
+Initial whitelist (not strict): 
+Using (^linux-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^kfreebsd-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^gnumach-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^.*-modules-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^.*-kernel-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^linux-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^kfreebsd-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^gnumach-.*-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^.*-modules-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$|^.*-kernel-[1-9][0-9]*\.[0-9]+\.[0-9]+-[0-9]+(-.+)?$) regexp to find kernel packages
+Using (^linux-.*-6\.18\.58\.1\-microsoft\-standard\-WSL2$|^kfreebsd-.*-6\.18\.58\.1\-microsoft\-standard\-WSL2$|^gnumach-.*-6\.18\.58\.1\-microsoft\-standard\-WSL2$|^.*-modules-6\.18\.58\.1\-microsoft\-standard\-WSL2$|^.*-kernel-6\.18\.58\.1\-microsoft\-standard\-WSL2$|^linux-.*-6\.18\.58\.1\-microsoft\-standard\-WSL2$|^kfreebsd-.*-6\.18\.58\.1\-microsoft\-standard\-WSL2$|^gnumach-.*-6\.18\.58\.1\-microsoft\-standard\-WSL2$|^.*-modules-6\.18\.58\.1\-microsoft\-standard\-WSL2$|^.*-kernel-6\.18\.58\.1\-microsoft\-standard\-WSL2$) regexp to find running kernel packages
+Checking: openssh-client-gssapi=1:10.4p1-5 ([<Origin component:'main' archive:'kali-last-snapshot' origin:'Kali' label:'' site:'http.kali.org' isTrusted:True>])
+sanity check failed for: {'openssh-client=1:10.4p1-5', 'openssh-client-gssapi=1:10.4p1-5'} : pkg openssh-client is marked to be deleted
+falling back to adjusting openssh-client-gssapi's dependencies
+sanity check failed for: {'openssh-client=1:10.4p1-5', 'openssh-client-gssapi=1:10.4p1-5'} : pkg openssh-client is marked to be deleted
+pkgs that look like they should be upgraded: 
+Fetched 0 B in 0s (0 B/s)                                                       
+fetch.run() result: 0
+Packages blacklist due to conffile prompts: []
+Option --dry-run given, *not* performing real actions
+Packages that will be upgraded: 
+kernel_pkgs_remove_success: True
+pkg_install_success: True
+pkg_conffile_prompt: False
+marking libpython3.13-stdlib for removal
+marking libpython3.13-minimal for removal
+marking python3.13-minimal for removal
+marking libperl5.40 for removal
+marking openssh-client-gssapi for removal
+marking python3.13 for removal
+marking perl-modules-5.40 for removal
+Packages that were successfully auto-removed: 
+Packages that are kept back: 
+pkg_remove_success: True
+InstCount=0 DelCount=0 BrokenCount=0
+The list of kept packages can't be calculated in dry-run mode.
+upgrade result: True All upgrades installed
