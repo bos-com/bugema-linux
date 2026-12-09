@@ -89,7 +89,8 @@ Store captured PNG screenshots in `docs/installation/screenshots/` using consist
 
 | Step | Expected Screenshot File | What to Capture |
 | :--- | :--- | :--- |
-| 1 | `01-hyperv-vm-settings.png` | Hyper-V Manager showing `bugema-linux-base` (Gen 2, RAM, CPU, Secure Boot template) |
+| 1a | [01-hyperv-vm-wizard.jpg](screenshots/01-hyperv-vm-wizard.jpg) | Hyper-V New Virtual Machine Wizard (`Ubuntu26.04`, Gen 2) |
+| 1b | [02-hyperv-vm-running.jpg](screenshots/02-hyperv-vm-running.jpg) | Hyper-V Manager showing `Ubuntu26.04` Running (Gen 2, 2048 MB, Checkpoint) |
 | 2 | `02-ubuntu-grub-boot.png` | Ubuntu 26.04 LTS GRUB boot screen inside Hyper-V VMConnect |
 | 3 | `03-ubuntu-installer-disk.png` | Ubuntu installer disk partitioning / summary screen |
 | 4 | `04-ubuntu-user-setup.png` | Standard user and hostname configuration step |

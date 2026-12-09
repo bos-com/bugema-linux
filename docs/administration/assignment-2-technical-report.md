@@ -73,8 +73,10 @@ This implementation adheres to the Bugema Linux Architecture Decision Records:
 
 | Deliverable | Expected Location | Verification Status |
 | :--- | :--- | :--- |
+| Hyper-V New VM Wizard Screenshot | [01-hyperv-vm-wizard.jpg](../installation/screenshots/01-hyperv-vm-wizard.jpg) | `CAPTURED (Student-provided)` |
+| Hyper-V Running VM Summary Screenshot | [02-hyperv-vm-running.jpg](../installation/screenshots/02-hyperv-vm-running.jpg) | `CAPTURED (Student-provided)` |
 | Installation Complete Desktop Screenshot | [05-ubuntu-install-complete.jpg](../installation/screenshots/05-ubuntu-install-complete.jpg) | `CAPTURED (Student-provided)` |
-| Remaining Hyper-V & Installer Screenshots (`01`–`04`, `06`) | `docs/installation/screenshots/` | `[PENDING]` |
+| Remaining Installer Screenshots (`02`–`04`, `06`) | `docs/installation/screenshots/` | `[PENDING]` |
 | User Account Creation Screenshot (`sudo adduser john`) | [01-user-account-creation.jpg](evidence/01-user-account-creation.jpg) | `CAPTURED (Student-provided)` |
 | Sudo Privileges & OS Release Screenshot | [02-sudo-and-os-release.jpg](evidence/02-sudo-and-os-release.jpg) | `CAPTURED (Student-provided)` |
 | Hostname, Network & Updates Screenshot | [03-hostname-network-updates.jpg](evidence/03-hostname-network-updates.jpg) | `CAPTURED (Student-provided)` |
