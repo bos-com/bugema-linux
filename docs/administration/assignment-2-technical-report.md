@@ -73,7 +73,9 @@ This implementation adheres to the Bugema Linux Architecture Decision Records:
 
 | Deliverable | Expected Location | Verification Status |
 | :--- | :--- | :--- |
-| Installation Screenshots (6 PNGs) | `docs/installation/screenshots/` | `[PENDING]` |
+| Installation Complete Desktop Screenshot | [05-ubuntu-install-complete.jpg](../installation/screenshots/05-ubuntu-install-complete.jpg) | `CAPTURED (Student-provided)` |
+| Remaining Installation Screenshots (`01`–`04`, `06`) | `docs/installation/screenshots/` | `[PENDING]` |
+| User Account Creation Screenshot (`sudo adduser john`) | [01-user-account-creation.jpg](evidence/01-user-account-creation.jpg) | `CAPTURED (Student-provided)` |
 | User & OS Verification Log | `docs/administration/evidence/01-user-and-os-verification.txt` | `[PENDING]` |
 | Hostname, Network & Updates Log | `docs/administration/evidence/02-hostname-network-updates.txt` | `[PENDING]` |
 | Directory & File Management Log | `docs/administration/evidence/03-directory-and-file-management.txt` | `[PENDING]` |

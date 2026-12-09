@@ -35,6 +35,8 @@ sudo whoami
 
 **Expected outcome:** `whoami` returns the standard username, `sudo whoami` returns `root`, and `getent group sudo` lists the administrative user.
 
+**Captured Evidence:** [01-user-account-creation.jpg](evidence/01-user-account-creation.jpg) (`sudo adduser john` on `medisoft@bugema`)
+
 ---
 
 ## 3. Activity 4 — Hostname, Networking, and System Updates

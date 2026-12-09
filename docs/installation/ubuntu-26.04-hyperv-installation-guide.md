@@ -93,7 +93,7 @@ Store captured PNG screenshots in `docs/installation/screenshots/` using consist
 | 2 | `02-ubuntu-grub-boot.png` | Ubuntu 26.04 LTS GRUB boot screen inside Hyper-V VMConnect |
 | 3 | `03-ubuntu-installer-disk.png` | Ubuntu installer disk partitioning / summary screen |
 | 4 | `04-ubuntu-user-setup.png` | Standard user and hostname configuration step |
-| 5 | `05-ubuntu-install-complete.png` | Installation complete / first login screen |
+| 5 | [05-ubuntu-install-complete.jpg](screenshots/05-ubuntu-install-complete.jpg) | Installation complete / first login desktop screen |
 | 6 | `06-post-install-terminal.png` | Terminal showing `cat /etc/os-release` and `hostnamectl` |
 
 ---
