@@ -1,0 +1,64 @@
+========================================================================
+SECTION: UFW Firewall Configuration and Status
+TIMESTAMP: 2026-12-09T20:36:21+03:00
+========================================================================
+
+--- [Configure UFW Baseline Policy] ---
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+Skipping adding existing rule
+Skipping adding existing rule (v6)
+Logging enabled
+Firewall is active and enabled on system startup
+
+--- [UFW Binary] ---
+$ command -v ufw
+/usr/sbin/ufw
+
+--- [UFW Added Rules] ---
+$ ufw show added
+Added user rules (see 'ufw status' for running firewall):
+ufw limit 22/tcp comment 'Rate-limited SSH access'
+
+--- [UFW Status Verbose] ---
+$ ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     LIMIT IN    Anywhere                   # Rate-limited SSH access
+22/tcp (v6)                LIMIT IN    Anywhere (v6)              # Rate-limited SSH access
+
+
+--- [UFW Numbered Rules] ---
+$ ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     LIMIT IN    Anywhere                   # Rate-limited SSH access
+[ 2] 22/tcp (v6)                LIMIT IN    Anywhere (v6)              # Rate-limited SSH access
+
+
+--- [UFW Service Status] ---
+$ systemctl status ufw --no-pager
+● ufw.service - Uncomplicated firewall
+     Loaded: loaded (/usr/lib/systemd/system/ufw.service; enabled; preset: enabled)
+     Active: active (exited) since Wed 2026-12-09 20:36:16 EAT; 9s ago
+ Invocation: cdb3b311c0b4431d847d53a672224b0b
+       Docs: man:ufw(8)
+   Main PID: 58 (code=exited, status=0/SUCCESS)
+   Mem peak: 4M
+        CPU: 133ms
+
+Dec 09 20:36:16 LAB3-4-6 systemd[1]: Finished ufw.service - Uncomplicated firewall.
+
+--- [nftables Ruleset Summary] ---
+$ nft list tables
+table ip filter
+table ip6 filter

@@ -1,0 +1,56 @@
+========================================================================
+SECTION: Network Interfaces, Listening Sockets, and SSH Policy
+TIMESTAMP: 2026-12-09T20:36:29+03:00
+========================================================================
+
+--- [Network Addresses] ---
+$ ip -brief addr
+lo               UNKNOWN        127.0.0.1/8 10.255.255.254/32 ::1/128 
+eth0             UP             172.21.74.102/20 fe80::215:5dff:fe78:e438/64 
+
+--- [Routing Table] ---
+$ ip route
+default via 172.21.64.1 dev eth0 proto kernel onlink 
+172.21.64.0/20 dev eth0 proto kernel scope link src 172.21.74.102 
+
+--- [Listening Sockets] ---
+$ ss -tulpn
+Netid State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0           127.0.0.1:323       0.0.0.0:*   
+udp   UNCONN 0      0      10.255.255.254:53        0.0.0.0:*   
+udp   UNCONN 0      0               [::1]:323          [::]:*   
+tcp   LISTEN 0      1000   10.255.255.254:53        0.0.0.0:*   
+
+--- [SSH Server Config Directives] ---
+$ bash -c grep -RnvE '^(#|\s*$)' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/ 2>&1 || true
+/etc/ssh/sshd_config:12:Include /etc/ssh/sshd_config.d/*.conf
+/etc/ssh/sshd_config:64:KbdInteractiveAuthentication no
+/etc/ssh/sshd_config:85:UsePAM yes
+/etc/ssh/sshd_config:90:X11Forwarding yes
+/etc/ssh/sshd_config:94:PrintMotd no
+/etc/ssh/sshd_config:112:AcceptEnv LANG LC_* COLORTERM NO_COLOR
+/etc/ssh/sshd_config:115:Subsystem	sftp	/usr/lib/openssh/sftp-server
+
+--- [SSH Effective Settings (sshd -T)] ---
+$ bash -c sshd -T 2>&1 | grep -E '^(port|permitrootlogin|passwordauthentication|pubkeyauthentication|kbdinteractiveauthentication|x11forwarding|maxauthtries|allowusers|allowgroups)|Missing' || true
+Missing privilege separation directory: /run/sshd
+
+--- [Installed Security & SSH Packages] ---
+$ bash -c dpkg -l | grep -E 'ufw|apparmor|unattended|openssh|nftables|sudo|rsyslog' || true
+ii  apparmor                       4.1.8-2                            amd64        user-space parser utility for AppArmor
+ii  apparmor-utils                 4.1.8-2                            all          utilities for controlling AppArmor
+ii  libapparmor1:amd64             4.1.8-2                            amd64        changehat AppArmor library
+ii  libnftables1:amd64             1.1.6-1+b1                         amd64        Netfilter nftables high level userspace API library
+ii  libnftnl11:amd64               1.3.1-1+b1                         amd64        Netfilter nftables userspace API library
+ii  nftables                       1.1.6-1+b1                         amd64        Program to control packet filtering rules by Netfilter project
+ii  openssh-client                 1:10.4p1-5                         amd64        secure shell (SSH) client, for secure access to remote machines
+ii  openssh-client-gssapi          1:10.3p1-4                         all          secure shell (SSH) client, with GSS-API support
+ii  openssh-client-ssh1            1:7.5p1-18                         amd64        secure shell (SSH) client for legacy SSH1 protocol
+ii  openssh-common                 1:10.4p1-5                         amd64        common files for OpenSSH
+ii  openssh-server                 1:10.4p1-5                         amd64        secure shell (SSH) server, for secure access from remote machines
+ii  openssh-sftp-server            1:10.4p1-5                         amd64        secure shell (SSH) sftp server module, for SFTP access from remote machines
+ii  python3-apparmor               4.1.8-2                            all          AppArmor Python3 utility library
+ii  python3-libapparmor            4.1.8-2                            amd64        AppArmor library Python3 bindings
+ii  sudo                           1.9.17p2-7                         amd64        Provide limited super user privileges to specific users
+ii  ufw                            0.36.2-10                          all          program for managing a Netfilter firewall
+ii  unattended-upgrades            2.13                               all          automatic installation of security upgrades
