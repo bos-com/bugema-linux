@@ -74,14 +74,14 @@ This implementation adheres to the Bugema Linux Architecture Decision Records:
 | Deliverable | Expected Location | Verification Status |
 | :--- | :--- | :--- |
 | Installation Complete Desktop Screenshot | [05-ubuntu-install-complete.jpg](../installation/screenshots/05-ubuntu-install-complete.jpg) | `CAPTURED (Student-provided)` |
-| Remaining Installation Screenshots (`01`–`04`, `06`) | `docs/installation/screenshots/` | `[PENDING]` |
+| Remaining Hyper-V & Installer Screenshots (`01`–`04`, `06`) | `docs/installation/screenshots/` | `[PENDING]` |
 | User Account Creation Screenshot (`sudo adduser john`) | [01-user-account-creation.jpg](evidence/01-user-account-creation.jpg) | `CAPTURED (Student-provided)` |
-| User & OS Verification Log | `docs/administration/evidence/01-user-and-os-verification.txt` | `[PENDING]` |
-| Hostname, Network & Updates Log | `docs/administration/evidence/02-hostname-network-updates.txt` | `[PENDING]` |
-| Directory & File Management Log | `docs/administration/evidence/03-directory-and-file-management.txt` | `[PENDING]` |
-| Users, Groups & Permissions Log | `docs/administration/evidence/04-users-groups-permissions.txt` | `[PENDING]` |
-| APT Package Management Log | `docs/administration/evidence/05-apt-package-management.txt` | `[PENDING]` |
-| SSH Configuration & Connectivity Log | `docs/administration/evidence/06-ssh-configuration-and-test.txt` | `[PENDING]` |
+| Sudo Privileges & OS Release Screenshot | [02-sudo-and-os-release.jpg](evidence/02-sudo-and-os-release.jpg) | `CAPTURED (Student-provided)` |
+| Hostname, Network & Updates Screenshot | [03-hostname-network-updates.jpg](evidence/03-hostname-network-updates.jpg) | `CAPTURED (Student-provided)` |
+| Directories, Groups & Permissions Screenshot | [04-directories-groups-permissions.jpg](evidence/04-directories-groups-permissions.jpg) | `CAPTURED (Student-provided)` |
+| APT Package Install & Remove Screenshot | [05-apt-install-remove.jpg](evidence/05-apt-install-remove.jpg) | `CAPTURED (Student-provided)` |
+| OpenSSH, UFW & Connectivity Test Screenshot | [06-ssh-ufw-connectivity.jpg](evidence/06-ssh-ufw-connectivity.jpg) | `CAPTURED (Student-provided)` |
+| Text Evidence Logs (`01`–`06` `.txt` via setup script) | `docs/administration/evidence/` | `[PENDING]` |
 
 ## 7. Challenges and Resolutions
 

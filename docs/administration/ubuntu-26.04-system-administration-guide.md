@@ -35,7 +35,9 @@ sudo whoami
 
 **Expected outcome:** `whoami` returns the standard username, `sudo whoami` returns `root`, and `getent group sudo` lists the administrative user.
 
-**Captured Evidence:** [01-user-account-creation.jpg](evidence/01-user-account-creation.jpg) (`sudo adduser john` on `medisoft@bugema`)
+**Captured Evidence:**
+- [01-user-account-creation.jpg](evidence/01-user-account-creation.jpg) (`sudo adduser john` on `medisoft@bugema`)
+- [02-sudo-and-os-release.jpg](evidence/02-sudo-and-os-release.jpg) (`sudo usermod -aG sudo john`, `id john`, `getent group sudo`, `/etc/os-release`)
 
 ---
 
@@ -68,6 +70,8 @@ Aligned with [ADR-003](../architecture/adr/ADR-003-apt-deb-package-management.md
 sudo apt-get update
 sudo apt-get upgrade -y
 ```
+
+**Captured Evidence:** [03-hostname-network-updates.jpg](evidence/03-hostname-network-updates.jpg) (`hostnamectl`, `ip -brief addr`, `ip route`, `apt update && apt upgrade`)
 
 ---
 
@@ -118,6 +122,8 @@ stat /srv/bugema-workstation-demo/shared/lab-notes.txt
 - `2770` (`drwxrws---`): owner (`root`) and group (`bosc-lab`) have full read/write/execute access; setgid (`2`) ensures new files inherit the `bosc-lab` group; others have no access.
 - `0640` (`-rw-r-----`): `bosc-student` can read/write; `bosc-lab` members can read; others have no access.
 
+**Captured Evidence:** [04-directories-groups-permissions.jpg](evidence/04-directories-groups-permissions.jpg) (`mkdir -p`, `groupadd -f bosc-lab`, `chown root:bosc-lab`, `chmod 2770`, `ls -ld`)
+
 ---
 
 ## 6. Activity 7 — Software Installation and Removal Using APT
@@ -140,6 +146,8 @@ sudo apt-get autoremove -y
 # Verify removal state
 dpkg -s htop || true
 ```
+
+**Captured Evidence:** [05-apt-install-remove.jpg](evidence/05-apt-install-remove.jpg) (`apt install -y tree htop`, `dpkg -l`, `apt remove -y htop`, `dpkg -s htop`)
 
 ---
 
@@ -177,6 +185,8 @@ Identify the VM IP address via `ip -brief addr` (e.g., `172.x.x.x` on Hyper-V De
 ```powershell
 ssh <username>@<VM-IP-ADDRESS> "hostname && uname -a"
 ```
+
+**Captured Evidence:** [06-ssh-ufw-connectivity.jpg](evidence/06-ssh-ufw-connectivity.jpg) (`openssh-server`, `ufw allow OpenSSH`, `ufw --force enable`, `systemctl status ssh`, `ssh localhost`)
 
 ---
 
