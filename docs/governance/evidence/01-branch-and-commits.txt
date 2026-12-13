@@ -1,0 +1,16 @@
+﻿$ git status
+On branch feature/governance-pr-workflow
+nothing to commit, working tree clean
+
+$ git branch -vv
+* feature/governance-pr-workflow 33e012b docs(governance): add Assignment 1 issue, PR, and peer review deliverables
+  main                           8b13a20 [origin/main] docs: add Bugema Linux architecture foundation (#7)
+  test/workstation-security-qa   7de6306 [origin/test/workstation-security-qa] docs(security): add terminal evidence screenshots and embed in reports
+
+$ git log --oneline -n 6
+33e012b docs(governance): add Assignment 1 issue, PR, and peer review deliverables
+1f69a0c docs(governance): define feature request triage and PR merge criteria
+7cc7d27 feat(github): add feature request and pull request templates
+8b13a20 docs: add Bugema Linux architecture foundation (#7)
+4e7dd98 docs: add student contribution issue template (#6)
+f3d702a docs: add bug report issue template (#5)

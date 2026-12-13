@@ -1,0 +1,116 @@
+﻿$ git diff main..HEAD -- README.md GOVERNANCE.md
+diff --git a/GOVERNANCE.md b/GOVERNANCE.md
+index ca05468..55830c5 100644
+--- a/GOVERNANCE.md
++++ b/GOVERNANCE.md
+@@ -247,6 +247,15 @@ Examples include:
+ * Repository restructuring
+ * Major dependency changes
+ 
++### Feature request triage and approval
++
++New feature requests follow a transparent lifecycle from identification to approval before implementation is merged:
++
++1. **Identification (`triage`):** Any contributor submits a proposal using `.github/ISSUE_TEMPLATE/feature_request.md` (or `student_contribution.md` for course tasks).
++2. **Triage:** A Project Maintainer or relevant Technical Team Lead checks for duplicates, roadmap fit, and security or architectural impact within a reasonable review window.
++3. **Evaluation:** Routine single-team enhancements may be approved by the relevant Technical Team Lead; cross-team or architectural changes require maintainer consensus and an Architecture Decision Record (ADR) under `docs/architecture/adr/`.
++4. **Approval (`approved`):** The approving maintainer or team lead records the decision on the issue and confirms the assignee before feature branch development proceeds.
++
+ ### Institutional decisions
+ 
+ Decisions involving University policy, official institutional branding, deployment across University infrastructure, financial commitments, or formal partnerships should follow appropriate Bugema University procedures.
+@@ -258,13 +267,15 @@ Decisions involving University policy, official institutional branding, deployme
+ The normal process is:
+ 
+ ```text
+-Contributor
++Approved Issue
++    ↓
++Feature Branch
+     ↓
+-Pull Request
++Pull Request (.github/PULL_REQUEST_TEMPLATE.md)
+     ↓
+ Peer Review
+     ↓
+-Technical Review
++Technical / Maintainer Review
+     ↓
+ Approval
+     ↓
+@@ -273,6 +284,16 @@ Maintainer Merge
+ 
+ No contributor should bypass the review process for significant changes.
+ 
++### Merge gate requirements
++
++A Pull Request may be merged into `main` only when:
++
++* It references an approved issue (or documented maintainer-approved hotfix).
++* The `.github/PULL_REQUEST_TEMPLATE.md` checklist and testing evidence are complete.
++* At least one peer review (where applicable) and one independent Maintainer or Technical Team Lead approval have been granted.
++* All requested changes, security checks, and documentation requirements are resolved.
++* The PR author does not self-approve or self-merge significant changes.
++
+ ---
+ 
+ # 13. Main Branch
+diff --git a/README.md b/README.md
+index 7df5403..ce18d54 100644
+--- a/README.md
++++ b/README.md
+@@ -184,33 +184,38 @@ The project welcomes contributions from:
+ * Researchers
+ * Alumni
+ * Partner institutions and communities
+-Contributions will be managed through GitHub issues and pull requests.
++Contributions are managed through GitHub issues and pull requests.
+ 
+-Before contributing, please read:
+-* `GOVERNANCE.md`
+-* `SECURITY.md`
++## Contributing
+ 
+-These documents will be added as the project governance framework is established.
++Before contributing, please read the project's governance and policy documents:
++
++* [CONTRIBUTING.md](CONTRIBUTING.md) — workflow, issue triage, branch naming, commits, and pull request requirements
++* [GOVERNANCE.md](GOVERNANCE.md) — roles, decision-making, and release/merge authority
++* [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — expected community standards
++* [SECURITY.md](SECURITY.md) — vulnerability reporting and secure development practices
++* [SUPPORT.md](SUPPORT.md) — where to ask questions, report bugs, or propose features
++
++### Quick Workflow
++
++1. Open or claim an approved GitHub issue using the templates in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE).
++2. Create a descriptive branch from `main` (e.g., `feature/my-feature` or `docs/my-guide`).
++3. Implement and test your changes, making clear, focused commits.
++4. Open a Pull Request using [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) and reference the issue (`Closes #<number>`).
++5. Address peer and maintainer review feedback before merge.
+ 
+ ## License
+-See the [LICENSE](LICENSE) file for details.
++
++Bugema Linux is released under the [MIT License](LICENSE).
+ 
+ ## Maintained By
+ 
+-**Bugema Open Source Community (BOSC)**
+-Bugema University
++**Bugema Open Source Community (BOSC)**  
++Bugema University  
+ Uganda
+ 
+ ---
+ 
+ > **Bugema Linux: Learn. Build. Share. Innovate.**
+ 
+-Bugema Linux is released under the **MIT License**.
+-
+-
+-* `CONTRIBUTING.md`
+-* `CODE_OF_CONDUCT.md`
+-
+-## Contribution
+-
+ 

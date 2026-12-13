@@ -1,0 +1,45 @@
+﻿$ Get-ChildItem .github -Recurse -File | Resolve-Path -Relative
+.github\PULL_REQUEST_TEMPLATE.md
+.github\ISSUE_TEMPLATE\bug_report.md
+.github\ISSUE_TEMPLATE\feature_request.md
+.github\ISSUE_TEMPLATE\student_contribution.md
+
+$ git diff --stat main..HEAD
+ .github/ISSUE_TEMPLATE/feature_request.md         |  60 ++++++++
+ .github/PULL_REQUEST_TEMPLATE.md                  |  48 +++++++
+ CONTRIBUTING.md                                   |  45 ++++--
+ GOVERNANCE.md                                     |  27 +++-
+ README.md                                         |  37 ++---
+ docs/governance/assignment-1-governance-report.md | 167 ++++++++++++++++++++++
+ 6 files changed, 355 insertions(+), 29 deletions(-)
+
+$ git show --stat 7cc7d27 1f69a0c 33e012b
+commit 7cc7d27c37d075292be9af68e1abab95b5142351
+Author: Demagalawrence <demagalawrence8@gmail.com>
+Date:   Fri Dec 11 15:51:00 2026 +0300
+
+    feat(github): add feature request and pull request templates
+
+ .github/ISSUE_TEMPLATE/feature_request.md | 60 +++++++++++++++++++++++++++++++
+ .github/PULL_REQUEST_TEMPLATE.md          | 48 +++++++++++++++++++++++++
+ 2 files changed, 108 insertions(+)
+
+commit 1f69a0c1f51688e6959852d85a1a97b918d7870e
+Author: Demagalawrence <demagalawrence8@gmail.com>
+Date:   Fri Dec 11 15:51:38 2026 +0300
+
+    docs(governance): define feature request triage and PR merge criteria
+
+ CONTRIBUTING.md | 45 +++++++++++++++++++++++++++++++++++----------
+ GOVERNANCE.md   | 27 ++++++++++++++++++++++++---
+ README.md       | 37 +++++++++++++++++++++----------------
+ 3 files changed, 80 insertions(+), 29 deletions(-)
+
+commit 33e012ba32c940cbdba1ad7e3521b74311b379cc
+Author: Demagalawrence <demagalawrence8@gmail.com>
+Date:   Fri Dec 11 15:52:27 2026 +0300
+
+    docs(governance): add Assignment 1 issue, PR, and peer review deliverables
+
+ docs/governance/assignment-1-governance-report.md | 167 ++++++++++++++++++++++
+ 1 file changed, 167 insertions(+)
