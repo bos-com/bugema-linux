@@ -11,16 +11,16 @@ $ git diff --stat main..HEAD
  GOVERNANCE.md                                      |  27 ++-
  README.md                                          |  37 ++--
  docs/governance/assignment-1-governance-report.md  | 227 +++++++++++++++++++++
- docs/governance/evidence/01-branch-and-commits.txt |  16 ++
- docs/governance/evidence/02-templates-and-diff.txt |  45 ++++
+ docs/governance/evidence/01-branch-and-commits.txt |  20 ++
+ docs/governance/evidence/02-templates-and-diff.txt |  54 +++++
  .../evidence/03-governance-doc-changes.txt         | 116 +++++++++++
  .../evidence/04-peer-review-inspection.txt         |  57 ++++++
- .../evidence/05-published-deliverables.txt         |  44 ++++
- .../screenshots/01-branch-and-commits.png          | Bin 0 -> 36000 bytes
- .../screenshots/02-templates-and-diff.png          | Bin 0 -> 65279 bytes
- .../screenshots/03-governance-doc-changes.png      | Bin 0 -> 81123 bytes
- .../screenshots/04-peer-review-inspection.png      | Bin 0 -> 110049 bytes
- 15 files changed, 693 insertions(+), 29 deletions(-)
+ .../evidence/05-published-deliverables.txt         |  46 +++++
+ .../screenshots/01-branch-and-commits.png          | Bin 0 -> 40290 bytes
+ .../screenshots/02-templates-and-diff.png          | Bin 0 -> 73315 bytes
+ .../screenshots/03-governance-doc-changes.png      | Bin 0 -> 169750 bytes
+ .../screenshots/04-peer-review-inspection.png      | Bin 0 -> 103083 bytes
+ 15 files changed, 708 insertions(+), 29 deletions(-)
 
 $ git show --stat e24c45d a25f370 c6d5558
 commit e24c45d89a75e9c676011fefef3ac01846206fae

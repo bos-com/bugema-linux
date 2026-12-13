@@ -1,20 +1,18 @@
 $ git status
 On branch feature/governance-pr-workflow
-Your branch and 'origin/feature/governance-pr-workflow' have diverged,
-and have 5 and 4 different commits each, respectively.
-  (use "git pull" if you want to integrate the remote branch with yours)
+Your branch is up to date with 'origin/feature/governance-pr-workflow'.
 
 nothing to commit, working tree clean
 
 $ git branch -vv
-* feature/governance-pr-workflow 6591a1b [origin/feature/governance-pr-workflow: ahead 5, behind 4] docs(governance): link published issue, PR, and peer review
+* feature/governance-pr-workflow 8e639f0 [origin/feature/governance-pr-workflow] docs(governance): normalize commit authorship in evidence
   main                           8b13a20 [origin/main] docs: add Bugema Linux architecture foundation (#7)
   test/workstation-security-qa   7de6306 [origin/test/workstation-security-qa] docs(security): add terminal evidence screenshots and embed in reports
 
 $ git log --oneline -n 6
+8e639f0 docs(governance): normalize commit authorship in evidence
 6591a1b docs(governance): link published issue, PR, and peer review
 c66401a docs(governance): add terminal evidence screenshots and embed in report
 c6d5558 docs(governance): add Assignment 1 issue, PR, and peer review deliverables
 a25f370 docs(governance): define feature request triage and PR merge criteria
 e24c45d feat(github): add feature request and pull request templates
-8b13a20 docs: add Bugema Linux architecture foundation (#7)
