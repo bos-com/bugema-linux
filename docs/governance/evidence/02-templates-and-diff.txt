@@ -1,22 +1,31 @@
-﻿$ Get-ChildItem .github -Recurse -File | Resolve-Path -Relative
+$ Get-ChildItem .github -Recurse -File | Resolve-Path -Relative
 .github\PULL_REQUEST_TEMPLATE.md
 .github\ISSUE_TEMPLATE\bug_report.md
 .github\ISSUE_TEMPLATE\feature_request.md
 .github\ISSUE_TEMPLATE\student_contribution.md
 
 $ git diff --stat main..HEAD
- .github/ISSUE_TEMPLATE/feature_request.md         |  60 ++++++++
- .github/PULL_REQUEST_TEMPLATE.md                  |  48 +++++++
- CONTRIBUTING.md                                   |  45 ++++--
- GOVERNANCE.md                                     |  27 +++-
- README.md                                         |  37 ++---
- docs/governance/assignment-1-governance-report.md | 167 ++++++++++++++++++++++
- 6 files changed, 355 insertions(+), 29 deletions(-)
+ .github/ISSUE_TEMPLATE/feature_request.md          |  60 ++++++
+ .github/PULL_REQUEST_TEMPLATE.md                   |  48 +++++
+ CONTRIBUTING.md                                    |  45 +++-
+ GOVERNANCE.md                                      |  27 ++-
+ README.md                                          |  37 ++--
+ docs/governance/assignment-1-governance-report.md  | 227 +++++++++++++++++++++
+ docs/governance/evidence/01-branch-and-commits.txt |  16 ++
+ docs/governance/evidence/02-templates-and-diff.txt |  45 ++++
+ .../evidence/03-governance-doc-changes.txt         | 116 +++++++++++
+ .../evidence/04-peer-review-inspection.txt         |  57 ++++++
+ .../evidence/05-published-deliverables.txt         |  44 ++++
+ .../screenshots/01-branch-and-commits.png          | Bin 0 -> 36000 bytes
+ .../screenshots/02-templates-and-diff.png          | Bin 0 -> 65279 bytes
+ .../screenshots/03-governance-doc-changes.png      | Bin 0 -> 81123 bytes
+ .../screenshots/04-peer-review-inspection.png      | Bin 0 -> 110049 bytes
+ 15 files changed, 693 insertions(+), 29 deletions(-)
 
-$ git show --stat 7cc7d27 1f69a0c 33e012b
-commit 7cc7d27c37d075292be9af68e1abab95b5142351
-Author: Demagalawrence <demagalawrence8@gmail.com>
-Date:   Fri Dec 11 15:51:00 2026 +0300
+$ git show --stat e24c45d a25f370 c6d5558
+commit e24c45d89a75e9c676011fefef3ac01846206fae
+Author: lindonelijah1 <Lindonelijah1@gmail.com>
+Date:   Sun Dec 13 14:26:05 2026 +0300
 
     feat(github): add feature request and pull request templates
 
@@ -24,9 +33,9 @@ Date:   Fri Dec 11 15:51:00 2026 +0300
  .github/PULL_REQUEST_TEMPLATE.md          | 48 +++++++++++++++++++++++++
  2 files changed, 108 insertions(+)
 
-commit 1f69a0c1f51688e6959852d85a1a97b918d7870e
-Author: Demagalawrence <demagalawrence8@gmail.com>
-Date:   Fri Dec 11 15:51:38 2026 +0300
+commit a25f3700b7ea3fd30f0a291a61e161715f456bed
+Author: lindonelijah1 <Lindonelijah1@gmail.com>
+Date:   Sun Dec 13 14:26:05 2026 +0300
 
     docs(governance): define feature request triage and PR merge criteria
 
@@ -35,9 +44,9 @@ Date:   Fri Dec 11 15:51:38 2026 +0300
  README.md       | 37 +++++++++++++++++++++----------------
  3 files changed, 80 insertions(+), 29 deletions(-)
 
-commit 33e012ba32c940cbdba1ad7e3521b74311b379cc
-Author: Demagalawrence <demagalawrence8@gmail.com>
-Date:   Fri Dec 11 15:52:27 2026 +0300
+commit c6d5558fdaa2c84f1b1520a2cec74cc1c2dd782e
+Author: lindonelijah1 <Lindonelijah1@gmail.com>
+Date:   Sun Dec 13 14:26:05 2026 +0300
 
     docs(governance): add Assignment 1 issue, PR, and peer review deliverables
 
