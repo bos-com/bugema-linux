@@ -1,0 +1,57 @@
+﻿$ git log -n 2 origin/clean-up-readme --oneline
+1fef791 Add documentation and VM report package
+dd06016 Clean up README ending and add contribution steps
+
+$ git show --stat dd06016
+commit dd06016a05b78eda59bf3cf3778978b8a3d2d696
+Author: Daniella Kyusa <daniellakyusa836@gmail.com>
+Date:   Tue Oct 20 15:57:36 2026 +0300
+
+    Clean up README ending and add contribution steps
+
+ README.md | 34 +++++++++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
+
+$ git show --stat 1fef791 | Select-Object -First 32
+commit 1fef791db2cce31ef981beed688cba7cbe3860b3
+Author: Daniella Kyusa <daniellakyusa836@gmail.com>
+Date:   Mon Oct 26 13:04:19 2026 +0300
+
+    Add documentation and VM report package
+
+ docs/administration/vm-administration-report.md    | 246 +++++++++++++++++++++
+ .../vm-administration-report.md:Zone.Identifier    | Bin 0 -> 25 bytes
+ docs/images/administration/01-hostnamectl.png      | Bin 0 -> 78703 bytes
+ .../01-hostnamectl.png:Zone.Identifier             | Bin 0 -> 25 bytes
+ docs/images/administration/02-os-release.png       | Bin 0 -> 41327 bytes
+ .../02-os-release.png:Zone.Identifier              | Bin 0 -> 25 bytes
+ docs/images/administration/03-uname.png            | Bin 0 -> 20297 bytes
+ .../administration/03-uname.png:Zone.Identifier    | Bin 0 -> 25 bytes
+ docs/images/administration/04-lscpu.png            | Bin 0 -> 77131 bytes
+ .../administration/04-lscpu.png:Zone.Identifier    | Bin 0 -> 25 bytes
+ docs/images/administration/05-free-h.png           | Bin 0 -> 12131 bytes
+ .../administration/05-free-h.png:Zone.Identifier   | Bin 0 -> 25 bytes
+ docs/images/administration/06-df-h.png             | Bin 0 -> 51542 bytes
+ .../administration/06-df-h.png:Zone.Identifier     | Bin 0 -> 25 bytes
+ docs/images/administration/07-lsblk.png            | Bin 0 -> 22141 bytes
+ .../administration/07-lsblk.png:Zone.Identifier    | Bin 0 -> 25 bytes
+ docs/images/administration/08-ip-addr.png          | Bin 0 -> 37114 bytes
+ .../administration/08-ip-addr.png:Zone.Identifier  | Bin 0 -> 25 bytes
+ docs/images/administration/09-systemctl-failed.png | Bin 0 -> 11473 bytes
+ .../09-systemctl-failed.png:Zone.Identifier        | Bin 0 -> 25 bytes
+ .../administration/10-journalctl-warning.png       | Bin 0 -> 44187 bytes
+ .../10-journalctl-warning.png:Zone.Identifier      | Bin 0 -> 25 bytes
+ .../administration/vm-administration-report.md     | 246 +++++++++++++++++++++
+ .../vm-administration-report.md:Zone.Identifier    | Bin 0 -> 25 bytes
+ .../docs/images/administration/01-hostnamectl.png  | Bin 0 -> 78703 bytes
+ .../01-hostnamectl.png:Zone.Identifier             | Bin 0 -> 25 bytes
+
+$ git show --name-only --format='' 1fef791 | Select-String 'Zone\.Identifier|vm-report-package' | Select-Object -First 8
+docs/administration/vm-administration-report.md:Zone.Identifier
+docs/images/administration/01-hostnamectl.png:Zone.Identifier
+docs/images/administration/02-os-release.png:Zone.Identifier
+docs/images/administration/03-uname.png:Zone.Identifier
+docs/images/administration/04-lscpu.png:Zone.Identifier
+docs/images/administration/05-free-h.png:Zone.Identifier
+docs/images/administration/06-df-h.png:Zone.Identifier
+docs/images/administration/07-lsblk.png:Zone.Identifier

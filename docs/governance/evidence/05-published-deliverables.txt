@@ -1,0 +1,46 @@
+Assignment 1 - Published GitHub Deliverables
+Generated: 2026-12-13
+Repository: bos-com/bugema-linux
+Actor: lindonelijah1
+Commit authorship: all commits on this branch are authored and committed by
+                   lindonelijah1 <Lindonelijah1@gmail.com> (single participant).
+
+1. GitHub Issue (Activity 3)
+   Issue:  #54
+   Title:  [STUDENT] Contribution Proposal - Standardize Feature Request Triage and Pull Request Verification Workflow
+   State:  OPEN
+   Labels: documentation, enhancement
+   URL:    https://github.com/bos-com/bugema-linux/issues/54
+   Note:   Issue was intentionally NOT closed by the pull request ("Refs #54", not "Closes #54").
+
+2. Feature Branch (Activity 4/6)
+   Branch: feature/governance-pr-workflow
+   Remote: origin/feature/governance-pr-workflow
+   Commits on branch:
+     7cc7d27 feat(github): add feature request and pull request templates
+     1f69a0c docs(governance): define feature request triage and PR merge criteria
+     33e012b docs(governance): add Assignment 1 issue, PR, and peer review deliverables
+     2595ca5 docs(governance): add terminal evidence screenshots and embed in report
+     <this commit> docs(governance): link published issue, PR, and peer review
+
+3. Pull Request (Activity 7)
+   PR:     #55
+   Title:  feat(governance): standardize feature request triage and pull request verification workflow
+   State:  OPEN
+   Base:   main
+   Head:   feature/governance-pr-workflow
+   Link:   Refs #54
+   URL:    https://github.com/bos-com/bugema-linux/pull/55
+
+4. Peer Review (Activity 8)
+   Reviewed PR: #17 (Daniellakyusa:clean-up-readme)
+   Review ID:   6319460306
+   Reviewer:    lindonelijah1
+   State:       CHANGES_REQUESTED
+   URL:         https://github.com/bos-com/bugema-linux/pull/17#pullrequestreview-6319460306
+
+Verification commands:
+   gh issue view 54 --json number,title,state,labels,url
+   gh pr view 55 --json number,title,state,baseRefName,headRefName,url
+   gh api repos/bos-com/bugema-linux/pulls/17/reviews
+   git ls-remote --heads origin feature/governance-pr-workflow
