@@ -184,33 +184,38 @@ The project welcomes contributions from:
 * Researchers
 * Alumni
 * Partner institutions and communities
-Contributions will be managed through GitHub issues and pull requests.
+Contributions are managed through GitHub issues and pull requests.
 
-Before contributing, please read:
-* `GOVERNANCE.md`
-* `SECURITY.md`
+## Contributing
 
-These documents will be added as the project governance framework is established.
+Before contributing, please read the project's governance and policy documents:
+
+* [CONTRIBUTING.md](CONTRIBUTING.md) — workflow, issue triage, branch naming, commits, and pull request requirements
+* [GOVERNANCE.md](GOVERNANCE.md) — roles, decision-making, and release/merge authority
+* [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — expected community standards
+* [SECURITY.md](SECURITY.md) — vulnerability reporting and secure development practices
+* [SUPPORT.md](SUPPORT.md) — where to ask questions, report bugs, or propose features
+
+### Quick Workflow
+
+1. Open or claim an approved GitHub issue using the templates in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE).
+2. Create a descriptive branch from `main` (e.g., `feature/my-feature` or `docs/my-guide`).
+3. Implement and test your changes, making clear, focused commits.
+4. Open a Pull Request using [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) and reference the issue (`Closes #<number>`).
+5. Address peer and maintainer review feedback before merge.
 
 ## License
-See the [LICENSE](LICENSE) file for details.
+
+Bugema Linux is released under the [MIT License](LICENSE).
 
 ## Maintained By
 
-**Bugema Open Source Community (BOSC)**
-Bugema University
+**Bugema Open Source Community (BOSC)**  
+Bugema University  
 Uganda
 
 ---
 
 > **Bugema Linux: Learn. Build. Share. Innovate.**
-
-Bugema Linux is released under the **MIT License**.
-
-
-* `CONTRIBUTING.md`
-* `CODE_OF_CONDUCT.md`
-
-## Contribution
 
 

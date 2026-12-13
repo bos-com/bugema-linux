@@ -66,18 +66,32 @@ Contributors should normally avoid committing directly to the `main` branch.
 
 ## 4. Issues
 
-Before beginning significant work, create or identify a GitHub issue.
+Before beginning significant work, create or identify a GitHub issue using the appropriate template in `.github/ISSUE_TEMPLATE/`:
+
+* **Bug Report** (`bug_report.md`): Reproducible defects or unexpected behavior.
+* **Feature Request** (`feature_request.md`): New features, tooling, or workflow/governance enhancements.
+* **Student Contribution Proposal** (`student_contribution.md`): Course-linked student proposals for Open Source Systems.
 
 A good issue should clearly explain:
 
 * What needs to be done
 * Why it is needed
-* Expected outcome
-* Relevant technical information
+* Expected outcome and acceptance criteria
+* Relevant technical information and affected components
 * Testing requirements
 * Documentation requirements
 
-For student assignments, the issue may be created by the course instructor or project team.
+For student assignments, the issue may be created by the course instructor, project team, or student using the Student Contribution or Feature Request template.
+
+### Feature Request Triage and Approval
+
+To prevent duplicate work and unreviewed scope changes, new feature requests follow a structured triage-to-approval flow before implementation begins:
+
+1. **Submission (`triage`):** Contributor submits a Feature Request issue with problem statement, target beneficiaries, proposed approach, and acceptance criteria.
+2. **Initial Triage:** A maintainer or relevant Technical Team Lead checks for duplicates, verifies alignment with `ROADMAP.md` and `GOVERNANCE.md`, and checks whether an Architecture Decision Record (ADR) is required.
+3. **Discussion (`needs-discussion`):** Cross-team or architectural proposals are discussed openly in the issue comments (or an ADR draft) before coding starts.
+4. **Approval (`approved`) and Assignment:** Once scope, security, and testing expectations are agreed upon, a maintainer or Technical Team Lead marks the issue `approved` and assigns an owner.
+5. **Implementation:** Only after approval/assignment should the contributor create a feature branch and begin implementation.
 
 ## 5. Branches
 
@@ -146,16 +160,17 @@ new stuff
 
 ## 7. Pull Requests
 
-All significant changes should be submitted through a Pull Request.
+All significant changes should be submitted through a Pull Request using the repository template (`.github/PULL_REQUEST_TEMPLATE.md`).
 
 A Pull Request should:
 
-* Reference the relevant issue.
-* Clearly describe the changes.
-* Explain how the changes were tested.
-* Include documentation where necessary.
+* Reference the relevant approved issue (for example, `Closes #25`).
+* Clearly describe the changes and affected components.
+* Explain how the changes were tested and include verification evidence.
+* Include documentation updates where necessary.
 * Identify known limitations.
-* Avoid unrelated changes.
+* Remain scoped strictly to one issue (avoid bundling unrelated work).
+* Exclude generated OS metadata artifacts (such as `:Zone.Identifier`, `.DS_Store`, or `Thumbs.db`), temporary files, secrets, or credentials.
 
 Example:
 
@@ -181,6 +196,16 @@ Reviewers may request:
 * Architectural clarification
 
 Contributors should respond constructively to review comments.
+
+### Minimum Approval and Merge Criteria
+
+Before a Pull Request is merged into `main`, it must satisfy all of the following gates:
+
+1. **Linked Issue:** References an approved GitHub issue (`Closes #<number>` or `Refs #<number>`).
+2. **PR Template Completed:** Summary, testing evidence, documentation status, and pre-review checklist are filled out.
+3. **Peer Review:** At least one constructive peer review is completed for student and community contributions.
+4. **Maintainer or Team Lead Approval:** At least one maintainer (or relevant Technical Team Lead for routine area changes) approves the PR; contributors and maintainers must not merge their own significant changes unreviewed.
+5. **Clean Branch Hygiene:** No unrelated files, unresolved merge conflicts, secrets, or OS metadata files are present.
 
 ## 9. Testing
 

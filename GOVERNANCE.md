@@ -247,6 +247,15 @@ Examples include:
 * Repository restructuring
 * Major dependency changes
 
+### Feature request triage and approval
+
+New feature requests follow a transparent lifecycle from identification to approval before implementation is merged:
+
+1. **Identification (`triage`):** Any contributor submits a proposal using `.github/ISSUE_TEMPLATE/feature_request.md` (or `student_contribution.md` for course tasks).
+2. **Triage:** A Project Maintainer or relevant Technical Team Lead checks for duplicates, roadmap fit, and security or architectural impact within a reasonable review window.
+3. **Evaluation:** Routine single-team enhancements may be approved by the relevant Technical Team Lead; cross-team or architectural changes require maintainer consensus and an Architecture Decision Record (ADR) under `docs/architecture/adr/`.
+4. **Approval (`approved`):** The approving maintainer or team lead records the decision on the issue and confirms the assignee before feature branch development proceeds.
+
 ### Institutional decisions
 
 Decisions involving University policy, official institutional branding, deployment across University infrastructure, financial commitments, or formal partnerships should follow appropriate Bugema University procedures.
@@ -258,13 +267,15 @@ Decisions involving University policy, official institutional branding, deployme
 The normal process is:
 
 ```text
-Contributor
+Approved Issue
     ↓
-Pull Request
+Feature Branch
+    ↓
+Pull Request (.github/PULL_REQUEST_TEMPLATE.md)
     ↓
 Peer Review
     ↓
-Technical Review
+Technical / Maintainer Review
     ↓
 Approval
     ↓
@@ -272,6 +283,16 @@ Maintainer Merge
 ```
 
 No contributor should bypass the review process for significant changes.
+
+### Merge gate requirements
+
+A Pull Request may be merged into `main` only when:
+
+* It references an approved issue (or documented maintainer-approved hotfix).
+* The `.github/PULL_REQUEST_TEMPLATE.md` checklist and testing evidence are complete.
+* At least one peer review (where applicable) and one independent Maintainer or Technical Team Lead approval have been granted.
+* All requested changes, security checks, and documentation requirements are resolved.
+* The PR author does not self-approve or self-merge significant changes.
 
 ---
 
